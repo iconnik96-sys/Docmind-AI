@@ -1,13 +1,22 @@
 package com.doc.docmindai.auth.dto.request;
 
-import jakarta.persistence.Entity;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 
 @Data
 public class RegisterRequest {
 
+    @NotBlank
     private String fullName;
+
+    @NotBlank
+    @Email
     private String email;
+
+    @Size(min = 8,max = 15)
+    @NotBlank
     private String password;
 }
