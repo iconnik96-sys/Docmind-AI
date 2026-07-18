@@ -5,6 +5,7 @@ import com.doc.docmindai.auth.dto.response.UserResponse;
 import com.doc.docmindai.auth.entity.User;
 import com.doc.docmindai.auth.enums.Role;
 import com.doc.docmindai.auth.repository.UserRepository;
+import com.doc.docmindai.exception.EmailAlreadyExistsException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,7 @@ public class AuthService {
 
     public UserResponse register(RegisterRequest registerRequest){
        if (userRepository.existsByEmail(registerRequest.getEmail())){
-           throw  new RuntimeException("Email already exist");
+           throw  new EmailAlreadyExistsException("Email already exists");
        }
 
        String encodedPassword = passwordEncoder.encode(registerRequest.getPassword());

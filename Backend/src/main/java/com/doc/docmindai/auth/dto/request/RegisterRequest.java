@@ -5,18 +5,17 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-
 @Data
 public class RegisterRequest {
 
-    @NotBlank
+    @NotBlank(message = "Full name is required")
     private String fullName;
 
-    @NotBlank
-    @Email
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please enter a valid email address")
     private String email;
 
-    @Size(min = 8,max = 15)
-    @NotBlank
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, max = 15, message = "Password must be between 8 and 15 characters")
     private String password;
 }
