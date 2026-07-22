@@ -33,10 +33,21 @@
                     .sessionManagement(session ->
                             session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                     )
+
                     .authorizeHttpRequests(auth -> auth
+
                             .requestMatchers("/api/auth/**").permitAll()
-                            .anyRequest().authenticated()
+
+                            .requestMatchers("/api/admin/**")
+                            .hasRole("ADMIN")
+
+                            .requestMatchers("/api/user/**")
+                            .hasAnyRole("USER","ADMIN")
+
+                            .anyRequest()
+                            .authenticated()
                     )
+
                     .addFilterBefore(
                             jwtAuthenticationFilter,
                             UsernamePasswordAuthenticationFilter.class
